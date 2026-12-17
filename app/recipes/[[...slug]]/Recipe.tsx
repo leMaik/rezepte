@@ -32,7 +32,7 @@ export function RecipeView({
 }) {
   const servingsInRecipe = useMemo(
     () => parseInt(recipe.metadata.servings as string, 10) || 1,
-    [recipe]
+    [recipe],
   );
   const [servings, setServings] = React.useState(servingsInRecipe);
   const multiplier = servingsInRecipe ? servings / servingsInRecipe : 1;
@@ -47,7 +47,7 @@ export function RecipeView({
 
   const ingredients = useMemo(
     () => mergeIngredients(recipe.ingredients),
-    [recipe]
+    [recipe],
   );
 
   const cookware = useMemo(() => mergeCookware(recipe.cookware), [recipe]);
@@ -77,7 +77,12 @@ export function RecipeView({
       {recipe.metadata.note && (
         <Typography
           level="body-md"
-          sx={{ fontFamily: "Indie Flower", color: "#12467B", mb: 2 }}
+          sx={{
+            fontFamily: "Indie Flower",
+            color: "#12467B",
+            mb: 2,
+            fontSize: "1.15rem",
+          }}
         >
           <strong>Notiz:</strong> {recipe.metadata.note as string}
         </Typography>
@@ -114,10 +119,10 @@ export function RecipeView({
             {recipe.metadata.servings
               ? `${servings} Portionen`
               : servings === 1
-              ? "einfache Menge"
-              : servings === 2
-              ? "doppelte Menge"
-              : `${servings}-fache Menge`}
+                ? "einfache Menge"
+                : servings === 2
+                  ? "doppelte Menge"
+                  : `${servings}-fache Menge`}
           </Typography>
           <IconButton
             variant="soft"
@@ -158,10 +163,13 @@ export function RecipeView({
                 {ingredient.quantity === "some"
                   ? "etwas"
                   : typeof ingredient.quantity === "string"
-                  ? ingredient.quantity
-                  : (ingredient.quantity * multiplier).toLocaleString("de-DE", {
-                      maximumFractionDigits: 3,
-                    })}
+                    ? ingredient.quantity
+                    : (ingredient.quantity * multiplier).toLocaleString(
+                        "de-DE",
+                        {
+                          maximumFractionDigits: 3,
+                        },
+                      )}
                 {ingredient.units && `\u202f${ingredient.units}`}
               </td>
               <td>
@@ -171,7 +179,7 @@ export function RecipeView({
                       ingredient.name,
                       typeof ingredient.quantity === "number"
                         ? ingredient.quantity * multiplier
-                        : ingredient.quantity
+                        : ingredient.quantity,
                     )}
               </td>
             </tr>
@@ -193,10 +201,10 @@ export function RecipeView({
                       ? cookware.name
                       : `${cookware.quantity} ${pluralize(
                           cookware.name,
-                          cookware.quantity
+                          cookware.quantity,
                         )}`
                     : `${cookware.name} (${cookware.quantity})`
-                  : cookware.name
+                  : cookware.name,
               )
               .sort((a, b) => a.localeCompare(b, "de-DE"))
               .join(", ")}
@@ -221,23 +229,23 @@ export function RecipeView({
                         {token.quantity === "some"
                           ? "etwas"
                           : typeof token.quantity === "string"
-                          ? token.quantity
-                          : (token.quantity * multiplier).toLocaleString(
-                              "de-DE",
-                              {
-                                maximumFractionDigits: 3,
-                              }
-                            )}
+                            ? token.quantity
+                            : (token.quantity * multiplier).toLocaleString(
+                                "de-DE",
+                                {
+                                  maximumFractionDigits: 3,
+                                },
+                              )}
                         {token.units
                           ? `\u202f${token.units} ${token.name}`
                           : ` ${pluralize(
                               token.name,
                               typeof token.quantity === "number"
                                 ? token.quantity * multiplier
-                                : null
+                                : null,
                             )}`}
                       </span>
-                    )
+                    ),
                 )}
             </Typography>
           )}
@@ -325,7 +333,7 @@ function mergeIngredients(ingredients: IngredientToken[]): IngredientToken[] {
 }
 
 function mergeCookware(
-  cookware: RecipeType["cookware"]
+  cookware: RecipeType["cookware"],
 ): RecipeType["cookware"] {
   const deduped = new Map<string, (typeof cookware)[0]>();
   for (const item of cookware) {
